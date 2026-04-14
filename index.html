@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAudio - Spotify UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Left Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-brands fa-spotify"></i>
+                <span>NexAudio</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><i class="fa-solid fa-house"></i> Home</li>
+                <li><i class="fa-solid fa-magnifying-glass"></i> Search</li>
+                <li><i class="fa-solid fa-book-open"></i> Your Library</li>
+            </ul>
+        </nav>
+
+        <!-- Main View -->
+        <main class="main-content">
+            <!-- Dynamic header pulsing with visualization -->
+            <header class="playlist-header">
+                <div class="playlist-cover">
+                    <i class="fa-solid fa-waveform"></i>
+                </div>
+                <div class="playlist-info">
+                    <span>Playlist</span>
+                    <h1 class="glow-text">Premium Visualizer</h1>
+                    <p>Real-time audio reactive tracks • 3 songs</p>
+                </div>
+            </header>
+
+            <div class="playlist-table">
+                <div class="table-header">
+                    <div class="col-hashtag">#</div>
+                    <div class="col-title">Title</div>
+                    <div class="col-album">Album</div>
+                    <div class="col-duration"><i class="fa-regular fa-clock"></i></div>
+                </div>
+                
+                <!-- Track Rows -->
+                <div class="track-list">
+                    <div class="track-row" data-id="1" data-url="gehra_hua_tu_meri_jann.mp3" data-title="Gehra Hua Tu Meri Jann" data-artist="Custom Mix">
+                        <div class="col-hashtag"><span class="number">1</span><i class="fa-solid fa-play play-icon"></i></div>
+                        <div class="col-title">
+                            <div class="track-name-desc">
+                                <span class="track-name">Gehra Hua Tu Meri Jann</span>
+                                <span class="track-artist">Custom Mix</span>
+                            </div>
+                        </div>
+                        <div class="col-album">Local Album 1</div>
+                        <div class="col-duration">--:--</div>
+                    </div>
+
+                    <div class="track-row" data-id="2" data-url="naal_nachna_2.mp3" data-title="Naal Nachna 2" data-artist="Custom Mix">
+                        <div class="col-hashtag"><span class="number">2</span><i class="fa-solid fa-play play-icon"></i></div>
+                        <div class="col-title">
+                            <div class="track-name-desc">
+                                <span class="track-name">Naal Nachna 2</span>
+                                <span class="track-artist">Custom Mix</span>
+                            </div>
+                        </div>
+                        <div class="col-album">Local Album 2</div>
+                        <div class="col-duration">--:--</div>
+                    </div>
+
+                    <div class="track-row" data-id="3" data-url="rehman_dakait_akshay_k.mp3" data-title="Rehman Dakait Akshay K" data-artist="Custom Mix">
+                        <div class="col-hashtag"><span class="number">3</span><i class="fa-solid fa-play play-icon"></i></div>
+                        <div class="col-title">
+                            <div class="track-name-desc">
+                                <span class="track-name">Rehman Dakait Akshay K</span>
+                                <span class="track-artist">Custom Mix</span>
+                            </div>
+                        </div>
+                        <div class="col-album">Local Album 3</div>
+                        <div class="col-duration">--:--</div>
+                    </div>
+
+                    <div class="track-row" data-id="2" data-url="naal_nachna_2.mp3" data-title="Naal Nachna 2" data-artist="Custom Mix">
+                        <div class="col-hashtag"><span class="number">2</span><i class="fa-solid fa-play play-icon"></i></div>
+                        <div class="col-title">
+                            <div class="track-name-desc">
+                                <span class="track-name">Naal Nachna 2</span>
+                                <span class="track-artist">Custom Mix</span>
+                            </div>
+                        </div>
+                        <div class="col-album">Local Album 4</div>
+                        <div class="col-duration">--:--</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Player Bar -->
+        <div class="bottom-player">
+            <div class="player-left">
+                <div class="now-playing-cover" id="np-cover">
+                    <!-- Audio reactive background will color this -->
+                </div>
+                <div class="now-playing-info">
+                    <span id="np-title" class="title">Select a track</span>
+                    <span id="np-artist" class="artist">---</span>
+                </div>
+            </div>
+
+            <div class="player-center">
+                <div class="player-controls">
+                    <button class="ctrl-btn"><i class="fa-solid fa-shuffle"></i></button>
+                    <button class="ctrl-btn" id="btn-prev"><i class="fa-solid fa-backward-step"></i></button>
+                    <button class="ctrl-btn play-pause-btn" id="btn-play-pause"><i class="fa-solid fa-circle-play"></i></button>
+                    <button class="ctrl-btn" id="btn-next"><i class="fa-solid fa-forward-step"></i></button>
+                    <button class="ctrl-btn"><i class="fa-solid fa-repeat"></i></button>
+                </div>
+                <div class="playback-bar">
+                    <span id="time-current">0:00</span>
+                    <div class="progress-container" id="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <span id="time-total">0:00</span>
+                </div>
+            </div>
+
+            <div class="player-right">
+                <!-- Visualizer and Hz specific to the requirements -->
+                <div class="freq-display">
+                    <span id="dom-freq">0</span><span class="hz">Hz</span>
+                </div>
+                <div class="visualizer-wrapper">
+                    <canvas id="visualizer-canvas"></canvas>
+                </div>
+                <div class="volume-control" style="margin-left: 10px;">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <div class="vol-bar">
+                        <div class="vol-level"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
